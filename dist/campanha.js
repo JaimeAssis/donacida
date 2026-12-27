@@ -23,6 +23,7 @@ window.campanha = {
   fotos: {
     cao: "assets/cadela.webp",
     gato: "assets/gata.webp",
-    donaCida: "assets/dona-cida.webp",
+    destaque: "assets/dona-cida.webp",
+    donaCida: "assets/01-dona-cida.webp",
   },
 };

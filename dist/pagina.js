@@ -15,9 +15,22 @@ for (const trecho of config.historia) {
   p.textContent = trecho;
   el("historia").append(p);
 }
+const destaqueFoto = el("foto-destaque");
+destaqueFoto.src = fotos.destaque;
 el("foto-cao").src = fotos.cao;
 el("foto-gato").src = fotos.gato;
 el("foto-cida").src = fotos.donaCida;
+
+for (const botao of document.querySelectorAll(".photos button")) {
+  const miniatura = botao.querySelector("img");
+  botao.addEventListener("click", () => {
+    const anterior = { src: destaqueFoto.src, alt: destaqueFoto.alt };
+    destaqueFoto.src = miniatura.src;
+    destaqueFoto.alt = miniatura.alt;
+    miniatura.src = anterior.src;
+    miniatura.alt = anterior.alt;
+  });
+}
 el("arrecadado").textContent = reais(arrecadado);
 el("meta").textContent = reais(meta);
 el("percentual").textContent = percentual;
