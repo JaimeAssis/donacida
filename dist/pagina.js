@@ -15,22 +15,61 @@ for (const trecho of config.historia) {
   p.textContent = trecho;
   el("historia").append(p);
 }
-const destaqueFoto = el("foto-destaque");
-destaqueFoto.src = fotos.destaque;
+el("foto-destaque").src = fotos.destaque;
 el("foto-cao").src = fotos.cao;
 el("foto-gato").src = fotos.gato;
 el("foto-cida").src = fotos.donaCida;
 
-for (const botao of document.querySelectorAll(".photos button")) {
-  const miniatura = botao.querySelector("img");
-  botao.addEventListener("click", () => {
-    const anterior = { src: destaqueFoto.src, alt: destaqueFoto.alt };
-    destaqueFoto.src = miniatura.src;
-    destaqueFoto.alt = miniatura.alt;
-    miniatura.src = anterior.src;
-    miniatura.alt = anterior.alt;
-  });
+const galeria = document.querySelector(".destaque");
+const imagens = galeria.querySelectorAll("img");
+const indicadores = document.querySelectorAll(".album-controls button:not(#pausar-fotos)");
+const controle = el("pausar-fotos");
+let atual = 0;
+let intervalo;
+
+function exibirFoto(indice) {
+  imagens[atual].hidden = true;
+  indicadores[atual].removeAttribute("aria-current");
+  atual = (indice + imagens.length) % imagens.length;
+  imagens[atual].hidden = false;
+  indicadores[atual].setAttribute("aria-current", "true");
 }
+
+function alternarReproducao(ativa) {
+  clearInterval(intervalo);
+  controle.classList.toggle("pausado", !ativa);
+  controle.setAttribute("aria-label", ativa ? "Pausar carrossel" : "Reproduzir carrossel");
+  galeria.setAttribute("aria-live", ativa ? "off" : "polite");
+  if (ativa) {
+    intervalo = setInterval(() => {
+      if (!document.hidden && !document.querySelector("dialog[open]")) exibirFoto(atual + 1);
+    }, 6000);
+  }
+}
+
+function selecionarFoto(indice) {
+  alternarReproducao(false);
+  exibirFoto(indice);
+}
+
+el("foto-anterior").addEventListener("click", () => selecionarFoto(atual - 1));
+el("foto-proxima").addEventListener("click", () => selecionarFoto(atual + 1));
+indicadores.forEach((botao, indice) => {
+  botao.addEventListener("click", () => selecionarFoto(indice));
+});
+controle.addEventListener("click", () => alternarReproducao(controle.classList.contains("pausado")));
+alternarReproducao(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+let inicioToque;
+galeria.addEventListener("pointerdown", evento => {
+  inicioToque = evento.clientX;
+  galeria.setPointerCapture(evento.pointerId);
+});
+galeria.addEventListener("pointerup", evento => {
+  const distancia = evento.clientX - inicioToque;
+  if (Math.abs(distancia) > 40) selecionarFoto(atual + (distancia < 0 ? 1 : -1));
+});
+
 el("arrecadado").textContent = reais(arrecadado);
 el("meta").textContent = reais(meta);
 el("percentual").textContent = percentual;
@@ -51,6 +90,23 @@ const formulario = el("escolher");
 const entrada = el("valor");
 const pagamento = el("pagar");
 el("chave").value = pix.chave;
+
+async function configurarDoacao() {
+  if (location.protocol === "file:") return false;
+  const resposta = await fetch("/api/doacao", { signal: AbortSignal.timeout(8000) });
+  if (resposta.status === 404) return false;
+  if (!resposta.ok) throw new Error("Configuração indisponível");
+  const { pixel, checkout } = await resposta.json();
+  mensuracao.iniciar(pixel);
+  if (checkout) {
+    el("metodo").textContent = "Doe via Pix pelo Mercado Pago";
+    el("acao-doar").textContent = "Continuar para o Mercado Pago";
+    el("instrucoes-pix").textContent = "Escolha Pix no Mercado Pago e use o QR Code ou o código no aplicativo do seu banco.";
+  }
+  return checkout;
+}
+
+const configuracao = configurarDoacao().catch(() => null);
 
 function limparErro() {
   entrada.removeAttribute("aria-invalid");
@@ -94,6 +150,32 @@ for (const janela of document.querySelectorAll("dialog")) {
   });
 }
 
+async function iniciarDoacao(centavos) {
+  const botoes = formulario.querySelectorAll("button");
+  for (const botao of botoes) botao.disabled = true;
+  try {
+    const checkout = await configuracao;
+    if (checkout === false) return gerarPix(centavos);
+    if (!checkout) throw new Error("Configuração indisponível");
+    el("erro").textContent = "Preparando sua doação…";
+    const resposta = await fetch("/api/doacao", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ centavos, ...mensuracao.atribuicao() }),
+      signal: AbortSignal.timeout(15000),
+    });
+    if (!resposta.ok) throw new Error("Checkout indisponível");
+    const { url, referencia } = await resposta.json();
+    if (!doacao.open) return;
+    mensuracao.checkout(centavos, referencia);
+    location.assign(url);
+  } catch {
+    el("erro").textContent = "Não foi possível iniciar a doação. Recarregue a página e tente novamente.";
+  } finally {
+    for (const botao of botoes) botao.disabled = false;
+  }
+}
+
 function gerarPix(centavos) {
   try {
     const codigo = pixEstatico(pix, centavos);
@@ -118,7 +200,7 @@ for (const botao of formulario.querySelectorAll("[data-value]")) {
   botao.addEventListener("click", () => {
     entrada.value = botao.dataset.value + ",00";
     limparErro();
-    gerarPix(lerCentavos(entrada.value));
+    iniciarDoacao(lerCentavos(entrada.value));
   });
 }
 el("outro").addEventListener("click", () => {
@@ -140,7 +222,7 @@ formulario.addEventListener("submit", evento => {
     entrada.focus();
     return;
   }
-  gerarPix(centavos);
+  iniciarDoacao(centavos);
 });
 
 const endereco = new URL(location.href);

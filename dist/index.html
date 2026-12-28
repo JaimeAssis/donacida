@@ -12,6 +12,7 @@
   <script defer src="campanha.js"></script>
   <script defer src="vendor/qrcode.js"></script>
   <script defer src="pix.js"></script>
+  <script defer src="mensuracao.js"></script>
   <script defer src="pagina.js"></script>
 </head>
 <body id="inicio">
@@ -62,17 +63,19 @@
         <p class="summary" id="descricao"></p>
       </div>
 
-      <figure class="album" aria-label="Fotos da campanha">
+      <figure class="album" aria-label="Fotos da campanha" aria-roledescription="carrossel">
         <div class="photos">
           <svg class="blob" viewBox="0 0 600 560" aria-hidden="true"><path d="M118 85C193 2 307-17 420 36s207 179 157 309c-36 95-78 198-216 206-129 7-285-10-337-121S22 193 118 85Z"/></svg>
-          <div class="print destaque" aria-live="polite">
+          <div class="print destaque" aria-live="off">
             <img id="foto-destaque" fetchpriority="high" alt="Dona Cida rodeada de cães ao lado de dois sacos de ração">
+            <img id="foto-cao" hidden alt="Cadela amamentando os filhotes enquanto come ração no parque">
+            <img id="foto-gato" hidden alt="Gata com três filhotes ao lado de potes de ração e água">
           </div>
-          <button type="button" class="print dog" aria-controls="foto-destaque">
-            <img id="foto-cao" alt="Cadela amamentando os filhotes enquanto come ração no parque">
+          <button type="button" id="foto-anterior" aria-label="Foto anterior">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
           </button>
-          <button type="button" class="print cat" aria-controls="foto-destaque">
-            <img id="foto-gato" alt="Gata com três filhotes ao lado de potes de ração e água">
+          <button type="button" id="foto-proxima" aria-label="Próxima foto">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
           </button>
           <svg class="rays" viewBox="0 0 88 82" aria-hidden="true"><path d="M47 48 16 23q-8-7-3-12 4-5 12 2l27 30q3 6-5 5ZM64 33 60 7q-.6-7 6-7t6 9l-1 24q-2 6-7 0ZM33 71 5 69q-8-.7-4-8 1.6-4 10-2l24 6q6 5-2 6Z"/></svg>
           <svg class="doodle-heart" viewBox="0 0 100 96" aria-hidden="true"><path d="M41 83C33 64-3 39 10 16 22-6 48 17 51 40 64 7 97 13 91 37 86 54 61 68 41 83Z"/></svg>
@@ -80,6 +83,12 @@
             <path d="M1 47q33 57 93 39c60-18 43-69 16-57-31 14-3 90 82 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-dasharray="6 9" stroke-width="3"/>
             <use href="#paw" transform="rotate(45 210 46)" x="190" y="24" width="42" height="42" fill="currentColor"/>
           </svg>
+        </div>
+        <div class="album-controls">
+          <button type="button" aria-label="Mostrar Dona Cida" aria-current="true"></button>
+          <button type="button" aria-label="Mostrar a cadela e os filhotes"></button>
+          <button type="button" aria-label="Mostrar a gata e os filhotes"></button>
+          <button type="button" id="pausar-fotos" aria-label="Pausar carrossel"></button>
         </div>
       </figure>
 
@@ -100,7 +109,7 @@
     <div class="story-bg">
       <svg class="wave" aria-hidden="true" viewBox="0 0 1440 82" preserveAspectRatio="none"><path d="M0 37C223-27 354 45 568 50S893-11 1110 11s244 43 330 27v44H0Z"/></svg>
       <section id="dona-cida" class="wrap story" aria-labelledby="titulo-cida">
-        <div class="portrait"><img id="foto-cida" loading="lazy" width="1080" height="1350" alt="Dona Cida leva ração para os cães de rua. Ajude na compra de ração para animais em situação de rua. Doe qualquer valor."></div>
+        <div class="portrait"><img id="foto-cida" loading="lazy" width="1152" height="864" alt="Dona Cida servindo ração aos filhotes e fazendo carinho em um cachorro no parque"></div>
         <div class="story-text">
           <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>Quem faz acontecer</div>
           <h2 id="titulo-cida">Conheça a <em>Dona Cida</em></h2>
@@ -128,7 +137,16 @@
     <a class="brand" href="#inicio"><img src="assets/pata.svg" width="34" height="32" alt=""><span>Pote <b>Cheio</b></span></a>
     <button data-dialog="como">Como doar</button>
     <button data-dialog="divulgar"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Compartilhar</button>
+    <button id="preferencias" hidden>Privacidade</button>
   </footer>
+
+  <aside id="medicao" aria-label="Medição de anúncios" hidden>
+    <p>Podemos usar cookies e compartilhar dados da visita e o valor da doação com a Meta para medir os anúncios? Você pode doar com qualquer escolha.</p>
+    <div>
+      <button id="recusar-medicao">Recusar</button>
+      <button id="aceitar-medicao">Aceitar</button>
+    </div>
+  </aside>
 
   <dialog id="doar" aria-labelledby="titulo-doar">
     <button class="close" aria-label="Fechar" data-close><svg class="icon"><use href="#close"/></svg></button>
@@ -146,7 +164,7 @@
       </div>
       <label class="custom" for="valor"><span>R$</span><input id="valor" aria-label="Outro valor em reais" aria-describedby="erro" inputmode="decimal" type="text" maxlength="18" placeholder="0,00" autocomplete="off"></label>
       <div class="error" role="alert" id="erro"></div>
-      <button type="submit" class="primary"><svg class="icon" aria-hidden="true"><use href="#pix"/></svg>Gerar Pix</button>
+      <button type="submit" class="primary"><svg class="icon" aria-hidden="true"><use href="#pix"/></svg><span id="acao-doar">Gerar Pix</span></button>
     </form>
     <div id="pagar" hidden>
       <h2 id="titulo-pix" tabindex="-1">Doe <em id="total"></em> via Pix</h2>
@@ -168,7 +186,7 @@
     <h2 id="titulo-como">Como doar</h2>
     <ol>
       <li>Escolha o valor da sua doação.</li>
-      <li>Abra o Pix no aplicativo do banco. Escaneie o QR Code ou cole o código em <strong>Pix Copia e Cola</strong>.</li>
+      <li id="instrucoes-pix">Abra o Pix no aplicativo do banco. Escaneie o QR Code ou cole o código em <strong>Pix Copia e Cola</strong>.</li>
       <li>Confira o destinatário e o valor antes de confirmar a transferência no banco.</li>
     </ol>
     <p>O total arrecadado é atualizado manualmente e pode levar um tempo para mudar.</p>

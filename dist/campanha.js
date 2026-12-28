@@ -1,10 +1,12 @@
 // Para atualizar a campanha, edite os valores em reais abaixo.
 // Se houver centavos, use um ponto, por exemplo 162.50.
 window.campanha = {
-  arrecadado: 145,
+  arrecadado: 172,
   meta: 500,
   descricao:
-    "Ajude a Dona Cida a comprar ração para cães e gatos em situação de rua. Sua doação enche os potinhos neste fim de mês.",
+    "Ajude a Dona Cida a comprar ração para cães e gatos em situação de rua." +
+    " Eles dependem da sua ajuda, qualquer valor faz diferença.",
+
   historia: [
     "Todo mês, eu separo uma parte do próprio salário para comprar ração. É assim que que alimento os cães e gatos que encontro nas ruas.",
     "Neste fim de mês, infelizmente não estou conseguindo arcar sozinha com a próxima compra. Por isso, estou pedindo ajuda reunindo doações para que os potinhos que espalhei pela cidade fiquem cheios.",
@@ -24,6 +26,6 @@ window.campanha = {
     cao: "assets/cadela.webp",
     gato: "assets/gata.webp",
     destaque: "assets/dona-cida.webp",
-    donaCida: "assets/01-dona-cida.webp",
+    donaCida: "assets/dona-cidah.webp",
   },
 };
