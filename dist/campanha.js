@@ -1,7 +1,7 @@
 // Para atualizar a campanha, edite os valores em reais abaixo.
 // Se houver centavos, use um ponto, por exemplo 162.50.
 window.campanha = {
-  arrecadado: 172,
+  arrecadado: 372,
   meta: 500,
   descricao:
     "Ajude a Dona Cida a comprar ração para cães e gatos em situação de rua." +
