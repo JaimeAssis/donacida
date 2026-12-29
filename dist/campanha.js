@@ -4,7 +4,7 @@ window.campanha = {
   arrecadado: 372,
   meta: 500,
   descricao:
-    "Ajude na compra de ração para alimentar cães e gatos de rua, dependemos do seu apoio.",
+    "Ajude na compra de ração para alimentar animais de rua, dependemos do seu apoio.",
 
   historia: [
     "Todo mês, eu separo uma parte do próprio salário para comprar ração R$170,00. É assim que que alimento os cães e gatos que encontro nas ruas.",
