@@ -22,43 +22,26 @@ el("foto-cida").src = fotos.donaCida;
 
 const galeria = document.querySelector(".destaque");
 const imagens = galeria.querySelectorAll("img");
-const indicadores = document.querySelectorAll(".album-controls button:not(#pausar-fotos)");
-const controle = el("pausar-fotos");
 let atual = 0;
 let intervalo;
 
 function exibirFoto(indice) {
   imagens[atual].hidden = true;
-  indicadores[atual].removeAttribute("aria-current");
   atual = (indice + imagens.length) % imagens.length;
   imagens[atual].hidden = false;
-  indicadores[atual].setAttribute("aria-current", "true");
 }
 
-function alternarReproducao(ativa) {
+function programarAvanco() {
   clearInterval(intervalo);
-  controle.classList.toggle("pausado", !ativa);
-  controle.setAttribute("aria-label", ativa ? "Pausar carrossel" : "Reproduzir carrossel");
-  galeria.setAttribute("aria-live", ativa ? "off" : "polite");
-  if (ativa) {
-    intervalo = setInterval(() => {
-      if (!document.hidden && !document.querySelector("dialog[open]")) exibirFoto(atual + 1);
-    }, 6000);
-  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  intervalo = setInterval(() => {
+    if (!document.hidden && !document.querySelector("dialog[open]")) {
+      exibirFoto(atual + 1);
+    }
+  }, 6000);
 }
 
-function selecionarFoto(indice) {
-  alternarReproducao(false);
-  exibirFoto(indice);
-}
-
-el("foto-anterior").addEventListener("click", () => selecionarFoto(atual - 1));
-el("foto-proxima").addEventListener("click", () => selecionarFoto(atual + 1));
-indicadores.forEach((botao, indice) => {
-  botao.addEventListener("click", () => selecionarFoto(indice));
-});
-controle.addEventListener("click", () => alternarReproducao(controle.classList.contains("pausado")));
-alternarReproducao(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+programarAvanco();
 
 let inicioToque;
 galeria.addEventListener("pointerdown", evento => {
@@ -67,7 +50,10 @@ galeria.addEventListener("pointerdown", evento => {
 });
 galeria.addEventListener("pointerup", evento => {
   const distancia = evento.clientX - inicioToque;
-  if (Math.abs(distancia) > 40) selecionarFoto(atual + (distancia < 0 ? 1 : -1));
+  if (Math.abs(distancia) > 40) {
+    exibirFoto(atual + (distancia < 0 ? 1 : -1));
+    programarAvanco();
+  }
 });
 
 el("arrecadado").textContent = reais(arrecadado);
