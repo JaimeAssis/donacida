@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,73 +16,80 @@
   <script defer src="mensuracao.js"></script>
   <script defer src="pagina.js"></script>
 </head>
+
 <body id="inicio">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="heart" viewBox="0 0 24 24">
-      <path d="M20.7 5.9a5.43 5.43 0 0 0-7.68-.09L12 6.85l-1.02-1.04A5.43 5.43 0 0 0 3.3 5.9c-2.2 2.25-2.02 5.57.05 7.89L12 22l8.65-8.21c2.07-2.32 2.25-5.64.05-7.89Z"/>
+      <path d="M20.7 5.9a5.43 5.43 0 0 0-7.68-.09L12 6.85l-1.02-1.04A5.43 5.43 0 0 0 3.3 5.9c-2.2 2.25-2.02 5.57.05 7.89L12 22l8.65-8.21c2.07-2.32 2.25-5.64.05-7.89Z" />
     </symbol>
     <symbol id="share" viewBox="0 0 24 24">
-      <circle cx="5" cy="12" r="3"/><circle cx="18.5" cy="5" r="3"/><circle cx="18.5" cy="19" r="3"/>
-      <path d="m7.7 10.6 8.1-4.2m-8.1 7 8.1 4.2"/>
+      <circle cx="5" cy="12" r="3" />
+      <circle cx="18.5" cy="5" r="3" />
+      <circle cx="18.5" cy="19" r="3" />
+      <path d="m7.7 10.6 8.1-4.2m-8.1 7 8.1 4.2" />
     </symbol>
     <symbol id="copy" viewBox="0 0 24 24">
-      <rect x="8" y="8" width="13" height="13" rx="3"/>
-      <path d="M5 16c-1.3-.3-2-1.2-2-2.5v-8C3 4 4 3 5.5 3h8C15 3 16 4 16 5"/>
+      <rect x="8" y="8" width="13" height="13" rx="3" />
+      <path d="M5 16c-1.3-.3-2-1.2-2-2.5v-8C3 4 4 3 5.5 3h8C15 3 16 4 16 5" />
     </symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" />
+    </symbol>
     <symbol id="paw" viewBox="0 0 48 44">
-      <ellipse cx="6.8" cy="17.5" rx="5.3" ry="7.4" transform="rotate(-26 6.8 17.5)"/>
-      <ellipse cx="17.6" cy="8.6" rx="5.5" ry="8" transform="rotate(-9 17.6 8.6)"/>
-      <ellipse cx="30.8" cy="8.6" rx="5.5" ry="8" transform="rotate(11 30.8 8.6)"/>
-      <ellipse cx="41.2" cy="17.7" rx="5.3" ry="7.4" transform="rotate(26 41.2 17.7)"/>
-      <path d="M24 18c-5.2 0-7.8 4-11.2 7.8C7 31.1 5.7 36.4 8.6 40.4c3.5 4.8 9.1 1.5 15.4 1.5 6.2 0 12 3.5 15.4-1.6 2.8-3.8 1.1-9.4-4.2-14.4C31.1 21.4 29.4 18 24 18Z"/>
+      <ellipse cx="6.8" cy="17.5" rx="5.3" ry="7.4" transform="rotate(-26 6.8 17.5)" />
+      <ellipse cx="17.6" cy="8.6" rx="5.5" ry="8" transform="rotate(-9 17.6 8.6)" />
+      <ellipse cx="30.8" cy="8.6" rx="5.5" ry="8" transform="rotate(11 30.8 8.6)" />
+      <ellipse cx="41.2" cy="17.7" rx="5.3" ry="7.4" transform="rotate(26 41.2 17.7)" />
+      <path d="M24 18c-5.2 0-7.8 4-11.2 7.8C7 31.1 5.7 36.4 8.6 40.4c3.5 4.8 9.1 1.5 15.4 1.5 6.2 0 12 3.5 15.4-1.6 2.8-3.8 1.1-9.4-4.2-14.4C31.1 21.4 29.4 18 24 18Z" />
     </symbol>
     <symbol id="pix" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-      <path d="M6.1 5.6 10 1.7a2.8 2.8 0 0 1 4 0l3.9 3.9h-.7a3 3 0 0 0-2.1.9L12 9.6 8.9 6.5a3 3 0 0 0-2.1-.9zM6.1 18.4l3.9 3.9a2.8 2.8 0 0 0 4 0l3.9-3.9h-.7a3 3 0 0 1-2.1-.9L12 14.4l-3.1 3.1a3 3 0 0 1-2.1.9z"/>
-      <path d="M4.6 7.1h2.2q.55 0 1 .45l3.1 3.1c.6.6 1.6.6 2.2 0l3.1-3.1q.45-.45 1-.45h2.2l2.9 2.9a2.8 2.8 0 0 1 0 4l-2.9 2.9h-2.2q-.55 0-1-.45l-3.1-3.1a1.55 1.55 0 0 0-2.2 0l-3.1 3.1q-.45.45-1 .45H4.6L1.7 14a2.8 2.8 0 0 1 0-4Z"/>
+      <path d="M6.1 5.6 10 1.7a2.8 2.8 0 0 1 4 0l3.9 3.9h-.7a3 3 0 0 0-2.1.9L12 9.6 8.9 6.5a3 3 0 0 0-2.1-.9zM6.1 18.4l3.9 3.9a2.8 2.8 0 0 0 4 0l3.9-3.9h-.7a3 3 0 0 1-2.1-.9L12 14.4l-3.1 3.1a3 3 0 0 1-2.1.9z" />
+      <path d="M4.6 7.1h2.2q.55 0 1 .45l3.1 3.1c.6.6 1.6.6 2.2 0l3.1-3.1q.45-.45 1-.45h2.2l2.9 2.9a2.8 2.8 0 0 1 0 4l-2.9 2.9h-2.2q-.55 0-1-.45l-3.1-3.1a1.55 1.55 0 0 0-2.2 0l-3.1 3.1q-.45.45-1 .45H4.6L1.7 14a2.8 2.8 0 0 1 0-4Z" />
     </symbol>
   </svg>
 
-  <header class="wrap header">
-    <a class="brand" href="#inicio" aria-label="Pote Cheio, início">
-      <img src="assets/pata.svg" width="48" height="45" alt="">
-      <span>Pote <b>Cheio</b></span>
-    </a>
-    <nav aria-label="Navegação principal">
-      <a href="#inicio" aria-current="location">A campanha</a>
-      <button type="button" data-dialog="como">Como doar</button>
-      <a href="#dona-cida">Dona Cida</a>
-    </nav>
-    <button class="outline share" data-dialog="divulgar"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Compartilhar</button>
-  </header>
 
   <main>
     <section class="wrap hero" aria-labelledby="titulo">
       <div class="intro">
-        <div class="kicker"><svg aria-hidden="true"><use href="#paw"/></svg>Campanha solidária</div>
-        <h1 id="titulo">Ração para quem<br><em>vive nas ruas.<svg class="underline" aria-hidden="true" viewBox="0 0 400 20" preserveAspectRatio="none"><path d="M4 15Q98-1 219 2q85 .4 174 10c6 .8 5 6-1 6Q179 4 8 20q-10 1-4-5Z"/></svg></em></h1>
+        <div class="kicker"><svg aria-hidden="true">
+            <use href="#paw" />
+          </svg>Campanha solidária</div>
+        <h1 id="titulo">Ração para quem<br><em>vive nas ruas.<svg class="underline" aria-hidden="true" viewBox="0 0 400 20" preserveAspectRatio="none">
+              <path d="M4 15Q98-1 219 2q85 .4 174 10c6 .8 5 6-1 6Q179 4 8 20q-10 1-4-5Z" />
+            </svg></em></h1>
         <p class="summary" id="descricao"></p>
       </div>
 
       <figure class="album" aria-label="Fotos da campanha" aria-roledescription="carrossel">
         <div class="photos">
-          <svg class="blob" viewBox="0 0 600 560" aria-hidden="true"><path d="M118 85C193 2 307-17 420 36s207 179 157 309c-36 95-78 198-216 206-129 7-285-10-337-121S22 193 118 85Z"/></svg>
+          <svg class="blob" viewBox="0 0 600 560" aria-hidden="true">
+            <path d="M118 85C193 2 307-17 420 36s207 179 157 309c-36 95-78 198-216 206-129 7-285-10-337-121S22 193 118 85Z" />
+          </svg>
           <div class="print destaque" aria-live="off">
             <img id="foto-destaque" fetchpriority="high" alt="Dona Cida rodeada de cães ao lado de dois sacos de ração">
             <img id="foto-cao" hidden alt="Cadela amamentando os filhotes enquanto come ração no parque">
             <img id="foto-gato" hidden alt="Gata com três filhotes ao lado de potes de ração e água">
           </div>
           <button type="button" id="foto-anterior" aria-label="Foto anterior">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m15 5-7 7 7 7" />
+            </svg>
           </button>
           <button type="button" id="foto-proxima" aria-label="Próxima foto">
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="m9 5 7 7-7 7" />
+            </svg>
           </button>
-          <svg class="rays" viewBox="0 0 88 82" aria-hidden="true"><path d="M47 48 16 23q-8-7-3-12 4-5 12 2l27 30q3 6-5 5ZM64 33 60 7q-.6-7 6-7t6 9l-1 24q-2 6-7 0ZM33 71 5 69q-8-.7-4-8 1.6-4 10-2l24 6q6 5-2 6Z"/></svg>
-          <svg class="doodle-heart" viewBox="0 0 100 96" aria-hidden="true"><path d="M41 83C33 64-3 39 10 16 22-6 48 17 51 40 64 7 97 13 91 37 86 54 61 68 41 83Z"/></svg>
+          <svg class="rays" viewBox="0 0 88 82" aria-hidden="true">
+            <path d="M47 48 16 23q-8-7-3-12 4-5 12 2l27 30q3 6-5 5ZM64 33 60 7q-.6-7 6-7t6 9l-1 24q-2 6-7 0ZM33 71 5 69q-8-.7-4-8 1.6-4 10-2l24 6q6 5-2 6Z" />
+          </svg>
+          <svg class="doodle-heart" viewBox="0 0 100 96" aria-hidden="true">
+            <path d="M41 83C33 64-3 39 10 16 22-6 48 17 51 40 64 7 97 13 91 37 86 54 61 68 41 83Z" />
+          </svg>
           <svg class="trail" viewBox="0 0 236 113" aria-hidden="true">
-            <path d="M1 47q33 57 93 39c60-18 43-69 16-57-31 14-3 90 82 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-dasharray="6 9" stroke-width="3"/>
-            <use href="#paw" transform="rotate(45 210 46)" x="190" y="24" width="42" height="42" fill="currentColor"/>
+            <path d="M1 47q33 57 93 39c60-18 43-69 16-57-31 14-3 90 82 38" fill="none" stroke="currentColor" stroke-linecap="round" stroke-dasharray="6 9" stroke-width="3" />
+            <use href="#paw" transform="rotate(45 210 46)" x="190" y="24" width="42" height="42" fill="currentColor" />
           </svg>
         </div>
         <div class="album-controls">
@@ -98,25 +106,39 @@
           <span id="percentual"></span>
         </div>
         <div class="track" id="progresso" role="progressbar" aria-label="Progresso da arrecadação" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress"></div><span class="marker"><svg aria-hidden="true"><use href="#paw"/></svg></span>
+          <div class="progress"></div><span class="marker"><svg aria-hidden="true">
+              <use href="#paw" />
+            </svg></span>
         </div>
         <div class="remaining" id="falta"></div>
-        <button class="primary donate" data-dialog="doar"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>Quero doar</button>
-        <div class="method"><svg class="icon" aria-hidden="true"><use href="#pix"/></svg><span id="metodo">Doação via Pix direto para a Dona Cida</span></div>
+        <button class="primary donate" data-dialog="doar"><svg class="icon" aria-hidden="true">
+            <use href="#heart" />
+          </svg>Quero doar</button>
+        <div class="method"><svg class="icon" aria-hidden="true">
+            <use href="#pix" />
+          </svg><span id="metodo">Doação via Pix direto para a Dona Cida</span></div>
       </div>
     </section>
 
     <div class="story-bg">
-      <svg class="wave" aria-hidden="true" viewBox="0 0 1440 82" preserveAspectRatio="none"><path d="M0 37C223-27 354 45 568 50S893-11 1110 11s244 43 330 27v44H0Z"/></svg>
+      <svg class="wave" aria-hidden="true" viewBox="0 0 1440 82" preserveAspectRatio="none">
+        <path d="M0 37C223-27 354 45 568 50S893-11 1110 11s244 43 330 27v44H0Z" />
+      </svg>
       <section id="dona-cida" class="wrap story" aria-labelledby="titulo-cida">
         <div class="portrait"><img id="foto-cida" loading="lazy" width="1152" height="864" alt="Dona Cida servindo ração aos filhotes e fazendo carinho em um cachorro no parque"></div>
         <div class="story-text">
-          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>Quem faz acontecer</div>
+          <div class="eyebrow"><svg class="icon" aria-hidden="true">
+              <use href="#heart" />
+            </svg>Quem faz acontecer</div>
           <h2 id="titulo-cida">Conheça a <em>Dona Cida</em></h2>
           <div id="historia"></div>
           <div class="story-actions">
-            <button class="primary" data-dialog="doar"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>Quero ajudar</button>
-            <button class="outline share" data-dialog="divulgar"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Compartilhar</button>
+            <button class="primary" data-dialog="doar"><svg class="icon" aria-hidden="true">
+                <use href="#heart" />
+              </svg>Quero ajudar</button>
+            <button class="outline share" data-dialog="divulgar"><svg class="icon" aria-hidden="true">
+                <use href="#share" />
+              </svg>Compartilhar</button>
           </div>
         </div>
         <section class="region" aria-labelledby="titulo-regiao">
@@ -126,8 +148,7 @@
             <a class="outline" href="https://www.google.com/maps/search/?api=1&amp;query=Pra%C3%A7a+As+Primaveras%2C+RJ-106%2C+Barra+de+S%C3%A3o+Jo%C3%A3o%2C+Casimiro+de+Abreu%2C+RJ" target="_blank" rel="noopener noreferrer">Abrir no Google Maps</a>
           </div>
           <figure>
-            <iframe title="Praça As Primaveras em Barra de São João no Google Maps" loading="lazy" allowfullscreen
-              src="https://www.google.com/maps?q=Pra%C3%A7a+As+Primaveras%2C+RJ-106%2C+Barra+de+S%C3%A3o+Jo%C3%A3o%2C+Casimiro+de+Abreu%2C+RJ&amp;z=16&amp;output=embed"></iframe>
+            <iframe title="Praça As Primaveras em Barra de São João no Google Maps" loading="lazy" allowfullscreen src="https://www.google.com/maps?q=Pra%C3%A7a+As+Primaveras%2C+RJ-106%2C+Barra+de+S%C3%A3o+Jo%C3%A3o%2C+Casimiro+de+Abreu%2C+RJ&amp;z=16&amp;output=embed"></iframe>
           </figure>
         </section>
       </section>
@@ -136,7 +157,9 @@
   <footer class="wrap">
     <a class="brand" href="#inicio"><img src="assets/pata.svg" width="34" height="32" alt=""><span>Pote <b>Cheio</b></span></a>
     <button data-dialog="como">Como doar</button>
-    <button data-dialog="divulgar"><svg class="icon" aria-hidden="true"><use href="#share"/></svg>Compartilhar</button>
+    <button data-dialog="divulgar"><svg class="icon" aria-hidden="true">
+        <use href="#share" />
+      </svg>Compartilhar</button>
     <button id="preferencias" hidden>Privacidade</button>
   </footer>
 
@@ -149,7 +172,9 @@
   </aside>
 
   <dialog id="doar" aria-labelledby="titulo-doar">
-    <button class="close" aria-label="Fechar" data-close><svg class="icon"><use href="#close"/></svg></button>
+    <button class="close" aria-label="Fechar" data-close><svg class="icon">
+        <use href="#close" />
+      </svg></button>
     <form id="escolher" novalidate>
       <img src="assets/pata.svg" width="46" height="43" alt="">
       <h2 id="titulo-doar">Quanto quer doar?</h2>
@@ -164,7 +189,9 @@
       </div>
       <label class="custom" for="valor"><span>R$</span><input id="valor" aria-label="Outro valor em reais" aria-describedby="erro" inputmode="decimal" type="text" maxlength="18" placeholder="0,00" autocomplete="off"></label>
       <div class="error" role="alert" id="erro"></div>
-      <button type="submit" class="primary"><svg class="icon" aria-hidden="true"><use href="#pix"/></svg><span id="acao-doar">Gerar Pix</span></button>
+      <button type="submit" class="primary"><svg class="icon" aria-hidden="true">
+          <use href="#pix" />
+        </svg><span id="acao-doar">Gerar Pix</span></button>
     </form>
     <div id="pagar" hidden>
       <h2 id="titulo-pix" tabindex="-1">Doe <em id="total"></em> via Pix</h2>
@@ -172,9 +199,13 @@
       <p>Escaneie o QR Code ou use o Pix Copia e Cola no aplicativo do seu banco.</p>
       <div id="qr" role="img" aria-label="QR Code para doação via Pix"></div>
       <input class="selectable" id="payload" aria-label="Pix Copia e Cola" readonly>
-      <button class="primary" data-copy="payload"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copiar código Pix</span></button>
+      <button class="primary" data-copy="payload"><svg class="icon" aria-hidden="true">
+          <use href="#copy" />
+        </svg><span>Copiar código Pix</span></button>
       <div class="key"><label for="chave">Chave Pix aleatória</label>
-        <div><textarea class="selectable" rows="2" id="chave" readonly></textarea><button title="Copiar chave Pix" aria-label="Copiar chave Pix" data-copy="chave"><svg class="icon"><use href="#copy"/></svg></button></div>
+        <div><textarea class="selectable" rows="2" id="chave" readonly></textarea><button title="Copiar chave Pix" aria-label="Copiar chave Pix" data-copy="chave"><svg class="icon">
+              <use href="#copy" />
+            </svg></button></div>
       </div>
       <p class="notice" id="conferir">Confira o nome de quem vai receber e o valor no banco antes de confirmar.</p>
     </div>
@@ -182,7 +213,9 @@
   </dialog>
 
   <dialog id="como" aria-labelledby="titulo-como">
-    <button class="close" aria-label="Fechar" data-close><svg class="icon"><use href="#close"/></svg></button>
+    <button class="close" aria-label="Fechar" data-close><svg class="icon">
+        <use href="#close" />
+      </svg></button>
     <h2 id="titulo-como">Como doar</h2>
     <ol>
       <li>Escolha o valor da sua doação.</li>
@@ -190,19 +223,26 @@
       <li>Confira o destinatário e o valor antes de confirmar a transferência no banco.</li>
     </ol>
     <p>O total arrecadado é atualizado manualmente e pode levar um tempo para mudar.</p>
-    <button class="primary" data-dialog="doar"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg>Quero doar</button>
+    <button class="primary" data-dialog="doar"><svg class="icon" aria-hidden="true">
+        <use href="#heart" />
+      </svg>Quero doar</button>
   </dialog>
 
   <dialog id="divulgar" aria-labelledby="titulo-compartilhar">
-    <button class="close" aria-label="Fechar" data-close><svg class="icon"><use href="#close"/></svg></button>
+    <button class="close" aria-label="Fechar" data-close><svg class="icon">
+        <use href="#close" />
+      </svg></button>
     <h2 id="titulo-compartilhar">Compartilhe a campanha</h2>
     <p id="share-hint">Envie o link para quem também quer ajudar a encher os potinhos.</p>
     <textarea id="convite" aria-label="Convite da campanha" class="selectable" rows="3" readonly></textarea>
-    <button class="primary" data-copy="convite"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span>Copiar link</span></button>
+    <button class="primary" data-copy="convite"><svg class="icon" aria-hidden="true">
+        <use href="#copy" />
+      </svg><span>Copiar link</span></button>
     <button class="link" id="share-native" hidden>Compartilhar em outro aplicativo</button>
     <div class="status" role="status"></div>
   </dialog>
 
   <noscript>Ative o JavaScript para ver a arrecadação e gerar o Pix.</noscript>
 </body>
+
 </html>
