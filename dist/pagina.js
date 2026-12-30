@@ -4,10 +4,7 @@ const config = window.campanha;
 const el = id => document.getElementById(id);
 const formato = new Intl.NumberFormat("pt-BR", {style:"currency", currency:"BRL"});
 const reais = valor => formato.format(valor);
-const { meta, arrecadado, fotos, pix } = config;
-const taxa = arrecadado * 100 / meta;
-const progresso = Math.min(100, Math.max(0, taxa));
-const percentual = Number(taxa.toFixed(1)).toLocaleString("pt-BR") + "%";
+const { fotos, pix } = config;
 
 el("descricao").textContent = config.descricao;
 for (const trecho of config.historia) {
@@ -55,21 +52,6 @@ galeria.addEventListener("pointerup", evento => {
     programarAvanco();
   }
 });
-
-el("arrecadado").textContent = reais(arrecadado);
-el("meta").textContent = reais(meta);
-el("percentual").textContent = percentual;
-el("progresso").style.setProperty("--level", progresso + "%");
-el("progresso").setAttribute("aria-valuenow", progresso.toFixed(2));
-el("progresso").setAttribute("aria-valuetext", reais(arrecadado) + " arrecadados de " + reais(meta));
-if (arrecadado < meta) {
-  const destaque = document.createElement("b");
-  destaque.textContent = reais(meta - arrecadado);
-  el("falta").append("Faltam ", destaque, " para atingir a meta");
-} else {
-  el("falta").textContent = "Meta alcançada! Obrigado por ajudar.";
-}
-if (!progresso) document.querySelector(".marker").hidden = true;
 
 const doacao = el("doar");
 const formulario = el("escolher");

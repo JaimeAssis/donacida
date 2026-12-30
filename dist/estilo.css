@@ -254,87 +254,13 @@ em {
   align-self: start;
   margin-top: 1.8rem;
 }
-.amount,
-.amount > div,
 .method {
   display: flex;
   align-items: center;
+  text-align: center;
 }
-.amount {
-  justify-content: space-between;
-  gap: 0.45rem;
-}
-.amount > div {
-  align-items: baseline;
-  gap: 0.55rem;
-}
-.amount strong,
-#percentual,
 .primary {
   font-family: var(--display);
-}
-.amount strong {
-  font-size: clamp(1.8rem, 2.55vw, 2.25rem);
-  letter-spacing: -0.045em;
-  line-height: 1.1;
-  font-weight: 1000;
-}
-.amount div span {
-  color: var(--muted);
-  font-size: 1.055rem;
-  font-weight: 500;
-}
-.amount b {
-  font-weight: 650;
-}
-#percentual {
-  font-weight: 1000;
-  font-size: 1.25rem;
-  color: #e7501c;
-}
-.track {
-  position: relative;
-  margin-top: 0.95rem;
-  height: 14px;
-  background: #f3e3d5;
-  border-radius: 25px;
-}
-.progress {
-  height: 100%;
-  border-radius: inherit;
-  background: linear-gradient(95deg, #ff9d3c, var(--coral));
-  width: var(--level);
-}
-.marker {
-  position: absolute;
-  left: clamp(13px, var(--level), 100% - 13px);
-  top: 50%;
-  transform: translate(-50%, -50%) rotate(12deg);
-  width: 31px;
-  height: 31px;
-  border: 2px solid var(--paper);
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--coral);
-  box-shadow: 0 2px 5px #a23e101c;
-}
-.marker svg {
-  width: 17px;
-  height: 16px;
-  fill: white;
-}
-.remaining {
-  font-size: 0.938rem;
-  margin-top: 0.88rem;
-  color: var(--muted);
-  font-weight: 500;
-}
-.remaining b {
-  color: var(--ink);
-  font-weight: 750;
-}
-.primary {
   padding: 0.93rem 2rem;
   min-height: 3.65rem;
   font-size: 1.185rem;
@@ -355,7 +281,6 @@ em {
   transform: translateY(0);
 }
 .donate {
-  margin-top: 1.35rem;
   width: 100%;
   min-height: 4rem;
   font-size: 1.34rem;
@@ -869,15 +794,6 @@ li::marker {
     font-size: 0.875rem;
     padding: 0.63rem 0.96rem;
   }
-  .amount div span {
-    font-size: 0.95rem;
-  }
-  .amount strong {
-    font-size: 1.7rem;
-  }
-  #percentual {
-    font-size: 1.05rem;
-  }
   .method {
     font-size: 0.83rem;
   }
@@ -941,25 +857,7 @@ li::marker {
     width: 100%;
     margin: 1.5rem auto 0;
   }
-  .amount strong {
-    font-size: 1.83rem;
-  }
-  .amount div span {
-    font-size: 1rem;
-  }
-  #percentual {
-    font-size: 1.12rem;
-  }
-  .track {
-    margin-top: 0.8rem;
-    height: 12px;
-  }
-  .remaining {
-    margin-top: 0.8rem;
-    font-size: 0.895rem;
-  }
   .donate {
-    margin-top: 1.08rem;
     min-height: 3.66rem;
     font-size: 1.23rem;
   }
@@ -1020,18 +918,8 @@ li::marker {
   .brand img {
     width: 32px;
   }
-  .amount strong {
-    font-size: 1.6rem;
-  }
-  .amount > div {
-    gap: 0.28rem;
-  }
-  .amount div span,
   .method {
     font-size: 0.81rem;
-  }
-  .amount div span {
-    font-size: 0.89rem;
   }
   .choices button {
     font-size: 1.05rem;
