@@ -1,10 +1,17 @@
 // Para atualizar a campanha, edite os valores em reais abaixo.
 // Se houver centavos, use um ponto, por exemplo 162.50.
 window.campanha = {
+<<<<<<< HEAD
   arrecadado: 124.5,
   meta: 500,
   descricao:
     "Ajude Dona cida na compra de ração para animais de rua, sem seu apoio isso não é possível.",
+=======
+  arrecadado: 114.5,
+  meta: 500,
+  descricao:
+    "Ajude Dona cida comprar ração para alimentar animais de rua, ela precisa de seu apoio.",
+>>>>>>> 4f3c19be9be377bef5e157e5fb8c429cc930612c
 
   historia: [
     "Todo mês, eu separo uma parte do próprio salário para comprar ração. É assim que que alimento os cães e gatos que encontro nas ruas.",
